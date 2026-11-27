@@ -34,7 +34,8 @@ const siteUrls = {
   HDtime: 'https://hdtime.org/',
   NovaHD: 'https://pt.novahd.top/',
   CSPT: 'https://cspt.top/',
-  PTzone: 'https://ptzone.xyz/'
+  PTzone: 'https://ptzone.xyz/',
+  UBits: 'https://ubits.club/'
 };
 
 // Same tags/classes/sibling layout observed in Chrome, with synthetic account data.
