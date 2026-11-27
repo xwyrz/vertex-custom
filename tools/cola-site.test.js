@@ -21,27 +21,28 @@ const Site = load(path.join(siteDir, 'Cola.js'));
 const base = 'https://www.colapt.com/';
 const siteName = 'Cola';
 
+// 合成数据：字段结构照真实接口，所有数值/用户名均为假值
 const validStats = {
   billed_downloaded_bytes: '0',
-  billed_uploaded_bytes: '12138419233511',
-  class_name: '迷你罐',
-  completions: 3558,
-  leeching: 11,
+  billed_uploaded_bytes: '12345678901234',
+  class_name: '测试等级',
+  completions: 1234,
+  leeching: 5,
   ratio: null,
-  raw_downloaded_bytes: '43109874571783',
-  raw_uploaded_bytes: '12638570368799',
-  seeding: 937,
-  seeding_bytes: '10155034407794',
-  user: { id: 826649, username: 'suifeng', avatar_url: null }
+  raw_downloaded_bytes: '23456789012345',
+  raw_uploaded_bytes: '34567890123456',
+  seeding: 42,
+  seeding_bytes: '4567890123456',
+  user: { id: 123456, username: 'test-user', avatar_url: null }
 };
 const expected = {
-  username: 'suifeng',
-  uid: 826649,
-  upload: 12138419233511,
+  username: 'test-user',
+  uid: 123456,
+  upload: 12345678901234,
   download: 0,
-  seeding: 937,
-  leeching: 11,
-  seedingSize: 10155034407794
+  seeding: 42,
+  leeching: 5,
+  seedingSize: 4567890123456
 };
 
 async function getInfo (body, url) {
@@ -79,7 +80,7 @@ async function getInfo (body, url) {
     assert.strictEqual(icon[7], 32);
   });
 
-  await test('解析真实接口响应', async () => {
+  await test('解析接口响应', async () => {
     assert.deepStrictEqual(await getInfo(JSON.stringify(validStats)), expected);
   });
 
@@ -102,8 +103,8 @@ async function getInfo (body, url) {
     for (const body of [
       '', '<h1>Forbidden</h1>', '{}', 'null', '[]', 'not json',
       JSON.stringify({ ...validStats, user: undefined }),
-      JSON.stringify({ ...validStats, user: { id: 0, username: 'suifeng' } }),
-      JSON.stringify({ ...validStats, user: { id: 826649, username: '' } }),
+      JSON.stringify({ ...validStats, user: { id: 0, username: 'test-user' } }),
+      JSON.stringify({ ...validStats, user: { id: 123456, username: '' } }),
       JSON.stringify({ ...validStats, billed_uploaded_bytes: '-1' }),
       JSON.stringify({ ...validStats, billed_uploaded_bytes: 'NaN' }),
       JSON.stringify({ ...validStats, billed_uploaded_bytes: '1,2' }),
