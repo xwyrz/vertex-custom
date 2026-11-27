@@ -66,7 +66,7 @@ class Site {
     const seedingDocument = new JSDOM(body).window.document;
     // This summary covers all pages; summing the displayed torrent rows would undercount.
     const summary = [...seedingDocument.querySelectorAll('div')]
-      .map(el => el.textContent.match(/^\s*([\d,]+)\s*(?:条记录|條記錄)\s*\|\s*(?:总|總)大小\s*[:：]\s*([\d,.]+\s*(?:[KMGTP]i?B|B))\s*$/i))
+      .map(el => el.textContent.match(/^\s*([\d,]+)\s*(?:条记录|條記錄)\s*\|\s*(?:总|總)大小\s*[:：]\s*([\d,.]+\s*(?:[KMGTP]i?B|B))(?=\s*(?:\||$))/i))
       .find(Boolean);
     if (!summary) throw new Error(`${siteName} 无法解析做种体积，请检查做种列表接口响应`);
     parseCount(summary[1], '做种汇总记录数', siteName);
