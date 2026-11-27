@@ -181,6 +181,13 @@ function testsFor (siteName) {
         }]
       ]
       : []),
+    ...(siteName === 'UBits'
+  ? [
+    ['accepts a summary followed by a trailing link label', async () => {
+      const body = '<div><b>247</b> 条记录 | 总大小：2.898 TB | <a href="torrents.php">高级筛选</a></div>';
+      assert.deepStrictEqual(await getInfo(home, body), expected);
+    }]
+  : [])
     ...(siteName === 'PTzone'
       ? [
         ['reads traditional totals with no space after the count and preserves zero', async () => {
