@@ -31,7 +31,10 @@ class SiteMod {
       global.runningSite[options.name].adult = set.adult;
       global.runningSite[options.name].cookie = set.cookie;
       global.runningSite[options.name].pullRemoteTorrent = set.pullRemoteTorrent;
-      logger.info('站点', set.name, '重新加载 Cookie');
+      if (set.cron !== global.runningSite[options.name].cron) {
+        global.runningSite[options.name].updateCron(set.cron);
+      }
+      logger.info('站点', set.name, '重新加载 Cookie 与刷新周期');
       if (!set.enable) global.runningSite[options.name].destroy();
     } else {
       global.runningSite[set.name] = new Site(set);

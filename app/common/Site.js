@@ -27,9 +27,31 @@ class Site {
     this.siteId = global.SITE.siteIdMap[this.site];
     this.retryCount = 0;
     this.cron = site.cron || '0 */4 * * *';
-    this.refreshJob = cron.schedule(this.cron, async () => { try { await this.refreshInfo(); } catch (e) { logger.error(e); } });
+    this._scheduleRefresh();
     this._init();
     logger.info('站点', this.site, '初始化完毕');
+  };
+
+  _scheduleRefresh () {
+    if (!cron.validate(this.cron)) {
+      logger.error('站点', this.site, '刷新周期表达式无效，任务未启动:', this.cron);
+      return;
+    }
+    this.refreshJob = cron.schedule(this.cron, async () => { try { await this.refreshInfo(); } catch (e) { logger.error(e); } });
+  };
+
+  updateCron (expression) {
+    const next = expression || '0 */4 * * *';
+    if (!cron.validate(next)) {
+      throw new Error(`站点 ${this.site} 的刷新周期表达式无效: ${next}`);
+    }
+    if (this.refreshJob) {
+      this.refreshJob.stop();
+      delete this.refreshJob;
+    }
+    this.cron = next;
+    this._scheduleRefresh();
+    logger.info('站点', this.site, '刷新周期已更新:', next);
   };
 
   _getSum (a, b) {
