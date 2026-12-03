@@ -82,9 +82,9 @@ RSS 任务的“分类”下方可填写“标签”。普通下载会在 qB 添
 
 > 警告：自动辅种会使用“跳过校验”添加。文件名和大小相同并不绝对等于文件内容相同；只应对确定为同一资源的跨站种子启用。
 
-### 3. CrabPT / HDKylin / ZMPT / HDtime / NovaHD / CSPT / PTzone / UBits / Cola 站点数据监控
+### 3. CrabPT / HDKylin / ZMPT / HDtime / NovaHD / CSPT / PTzone / UBits / CarPT / Cola 站点数据监控
 
-在 **基础组件 → 站点** 中选择 `CrabPT`（蟹黄堡）、`HDKylin`（麒麟）、`ZMPT`（织梦）、`HDtime`（高清时间）、`NovaHD`、`CSPT`（财神）、`PTzone`、`UBits` 或 `Cola`（可乐站），分别填写对应站点的登录 Cookie 并保存启用，即可刷新账号的用户名、UID、上传量、下载量、做种/下载数量和做种体积。不要把 Cookie 提交到 Git 或公开分享。
+在 **基础组件 → 站点** 中选择 `CrabPT`（蟹黄堡）、`HDKylin`（麒麟）、`ZMPT`（织梦）、`HDtime`（高清时间）、`NovaHD`、`CSPT`（财神）、`PTzone`、`UBits`、`CarPT` 或 `Cola`（可乐站），分别填写对应站点的登录 Cookie 并保存启用，即可刷新账号的用户名、UID、上传量、下载量、做种/下载数量和做种体积。不要把 Cookie 提交到 Git 或公开分享。
 
 适配基于已核实的页面结构：账号数据只读取首页统计栏，兼容 CSPT 的新版用户面板；做种体积读取做种列表接口的“条记录 | 总大小”或 PTzone 的繁体“條記錄 | 總大小”汇总，不逐页相加。字段缺失、登录失效、验证页或汇总解析失败时会报错，不用 `0` 冒充真实数据；上传/下载及体积单位沿用现有站点的 1024 换算方式。
 

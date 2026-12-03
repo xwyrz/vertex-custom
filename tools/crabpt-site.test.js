@@ -35,7 +35,8 @@ const siteUrls = {
   NovaHD: 'https://pt.novahd.top/',
   CSPT: 'https://cspt.top/',
   PTzone: 'https://ptzone.xyz/',
-  UBits: 'https://ubits.club/'
+  UBits: 'https://ubits.club/',
+  CarPT: 'https://carpt.net/'
 };
 
 // Same tags/classes/sibling layout observed in Chrome, with synthetic account data.
